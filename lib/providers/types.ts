@@ -7,7 +7,8 @@ export type ProviderId =
   | "openrouter"
   | "together"
   | "deepseek"
-  | "mistral";
+  | "mistral"
+  | "magpie";
 
 export type ProviderCategory = "free" | "freemium" | "paid";
 

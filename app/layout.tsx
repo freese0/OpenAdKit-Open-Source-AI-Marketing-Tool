@@ -10,6 +10,7 @@ import { UndoToast } from "@/components/UndoToast";
 import { LocalSyncBoot } from "@/components/LocalSyncBoot";
 import { UpdateNotice } from "@/components/UpdateNotice";
 import { VaultGate } from "@/components/VaultGate";
+import { UiTranslator } from "@/components/i18n/ui-translator";
 
 const sans = Manrope({
   subsets: ["latin"],
@@ -323,6 +324,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CommandPalette />
           <UndoToast />
           <main id="main-content" className="flex-1 min-w-0 flex flex-col overflow-hidden">
+            <UiTranslator />
             <VaultGate />
             <div id="main-scroll" className="flex-1 overflow-y-auto overscroll-contain px-4 md:px-10 pt-14 md:pt-6 pb-10">
               {children}

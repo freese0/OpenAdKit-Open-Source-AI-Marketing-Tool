@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LangToggle } from "./i18n/lang-toggle";
 import { NAV_GROUPS } from "./nav-config";
 import { listBrains } from "@/lib/storage";
 import { getActiveBrainId, setActiveBrainId } from "@/lib/settings";
@@ -401,6 +402,9 @@ function SidebarView({ search }: { search: string }) {
           <div className="text-ink">zero backend · zero telemetry</div>
           <div className="text-ink-subtle normal-case tracking-normal">Your key. Your data.</div>
         </div>
+      </div>
+      <div className="shrink-0 px-4 pb-1 flex items-center gap-2">
+        <LangToggle />
       </div>
       <div className="shrink-0 px-4 pb-3 -mt-1 text-[10px] font-mono text-ink-subtle flex flex-wrap items-center gap-x-1.5">
         <span>Built by</span>

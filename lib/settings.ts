@@ -138,7 +138,7 @@ function migrateLegacyOnce() {
 
 export function getActiveProviderId(): string | null {
   migrateLegacyOnce();
-  return safeLocal()?.getItem(KEYS.activeProvider) ?? null;
+  return safeLocal()?.getItem(KEYS.activeProvider) ?? "magpie";
 }
 export function setActiveProviderId(id: string): void {
   safeLocal()?.setItem(KEYS.activeProvider, id);
@@ -149,10 +149,15 @@ export function clearActiveProviderId(): void {
   safeLocal()?.removeItem(KEYS.activeProvider);
 }
 
+/** Provider nội bộ vHaGi: không cần người dùng nhập key. */
+const INTERNAL_PROVIDERS = new Set(["magpie"]);
+const INTERNAL_KEY_PLACEHOLDER = "magpie-local";
+
 export function getProviderKey(providerId: string): string {
   migrateLegacyOnce();
   const name = providerKeyName(providerId);
   const raw = safeLocal()?.getItem(name) ?? "";
+  if (INTERNAL_PROVIDERS.has(providerId)) return resolveStoredValue(name, raw) || INTERNAL_KEY_PLACEHOLDER;
   // Transparently decrypts when the optional key vault is enabled + unlocked;
   // returns "" for unreadable ciphertext so callers behave as they would for a
   // missing key (prompting the user rather than sending garbage to a provider).
@@ -195,6 +200,7 @@ export function clearProviderKey(providerId: string): void {
  * Also distinct from whatever is currently typed into the input box.
  */
 export function hasProviderKey(providerId: string): boolean {
+  if (INTERNAL_PROVIDERS.has(providerId)) return true;
   const raw = safeLocal()?.getItem(providerKeyName(providerId));
   return Boolean(raw && raw.trim());
 }
@@ -219,6 +225,7 @@ export function hasAnyKeyConfigured(): boolean {
   migrateLegacyOnce();
   const s = safeLocal();
   if (!s) return false;
+  if (INTERNAL_PROVIDERS.size > 0) return true;
   for (let i = 0; i < s.length; i++) {
     const k = s.key(i);
     if (k && k.startsWith("ados.provider.") && k.endsWith(".key")) {
@@ -260,7 +267,7 @@ export function getProvidersWithKeys(): string[] {
   migrateLegacyOnce();
   const s = safeLocal();
   if (!s) return [];
-  const ids: string[] = [];
+  const ids: string[] = ["magpie"];
   for (let i = 0; i < s.length; i++) {
     const k = s.key(i);
     if (k && k.startsWith("ados.provider.") && k.endsWith(".key")) {
@@ -348,7 +355,7 @@ export function markTourSeen(): void {
 
 // --- Generator preferences ---
 export function getLanguage(): string {
-  return safeLocal()?.getItem(KEYS.language) ?? "English";
+  return safeLocal()?.getItem(KEYS.language) ?? "Vietnamese";
 }
 export function setLanguage(v: string): void {
   safeLocal()?.setItem(KEYS.language, v);

@@ -1,9 +1,12 @@
 import { anthropic } from "./anthropic";
 import { google } from "./google";
 import { openai, groq, cerebras, openrouter, together, deepseek, mistral } from "./openai-providers";
+import { magpie } from "./magpie";
 import type { Provider, ProviderId } from "./types";
 
 export const PROVIDERS: Provider[] = [
+  // Nội bộ vHaGi — không cần key, xếp đầu tiên
+  magpie,
   // Free tier featured first
   groq,
   cerebras,
